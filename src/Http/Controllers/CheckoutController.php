@@ -6,7 +6,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Tekwing\MultiPay\Models\PaymentGateway;
-use Tekwing\MultiPay\Services\PaymentService;
+use Tekwing\MultiPay\Services\Payment\PaymentService;
 
 class CheckoutController extends Controller
 {

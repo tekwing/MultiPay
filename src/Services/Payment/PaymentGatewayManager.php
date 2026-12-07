@@ -10,6 +10,7 @@ use Tekwing\MultiPay\Models\Payment;
 use Tekwing\MultiPay\Models\PaymentGateway;
 use Tekwing\MultiPay\Services\Payment\Gateways\RazorpayGateway;
 use Tekwing\MultiPay\Services\Payment\Gateways\StripeGateway;
+use Tekwing\MultiPay\Services\Payment\Gateways\CashfreeGateway;
 
 class PaymentGatewayManager
 {
@@ -100,6 +101,7 @@ class PaymentGatewayManager
         return match ($gatewayModel->code) {
             'razorpay' => new RazorpayGateway($gatewayModel),
             'stripe' => new StripeGateway($gatewayModel),
+            'cashfree' => new CashfreeGateway($gatewayModel),
             default => throw new InvalidArgumentException("Unsupported payment gateway: {$gatewayModel->code}"),
         };
     }

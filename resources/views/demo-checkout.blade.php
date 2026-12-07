@@ -19,6 +19,7 @@
     <!-- 1. Include Gateway SDKs -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 </head>
 <body>
     <div class="card">
@@ -39,6 +40,7 @@
                 <select id="gatewaySelect">
                     <option value="razorpay">Razorpay</option>
                     <option value="stripe">Stripe</option>
+                    <option value="cashfree">Cashfree</option>
                 </select>
             </div>
             
@@ -109,6 +111,23 @@
                         button.innerText = 'Pay ₹500.00 Now';
                         button.disabled = false;
                     }
+                }else if (gateway === 'cashfree' || data.gateway === 'cashfree') {
+                    const paymentSessionId = data.payment_session_id || data.gateway_response?.payment_session_id;
+                    const mode = data.environment || data.gateway_response?.environment || 'sandbox';
+
+                    if (!paymentSessionId) {
+                        alert('Cashfree payment_session_id missing from response.');
+                        button.innerText = 'Pay ₹500.00 Now';
+                        button.disabled = false;
+                        return;
+                    }
+
+                    const cashfree = Cashfree({ mode: mode });
+
+                    cashfree.checkout({
+                        paymentSessionId: paymentSessionId,
+                        redirectTarget: '_self', // or '_modal'
+                    });
                 }
             } catch (error) {
                 console.error(error);

@@ -1,6 +1,6 @@
 {
     "name": "tekwing/multipay",
-    "description": "A reusable Stripe and Razorpay gateway manager for Laravel.",
+    "description": "A reusable Stripe, Razorpay, and Cashfree gateway manager for Laravel.",
     "license": "MIT",
     "type": "library",
     "require": {
